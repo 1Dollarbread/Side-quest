@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Sora', system-ui, sans-serif;
+  background: #f7f1e4;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(221,238,239,0.7) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(79,138,91,0.08) 0%, transparent 60%);
+  color: #17201a;
+}
+
+button, input, select, textarea { font: inherit; }
+
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97B44] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F1E4];
+}
+
+.auth-bg {
+  background: linear-gradient(135deg, #f7f1e4 0%, #ddeeef 50%, #f7f1e4 100%);
+  background-size: 200% 200%;
+  animation: gradShift 8s ease infinite;
+}
+
+@keyframes gradShift {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.35s ease both; }
+
+@keyframes pulseEmber {
+  0%,100% { box-shadow: 0 0 0 0   rgba(217,123,68,0.45); }
+  50%      { box-shadow: 0 0 0 7px rgba(217,123,68,0); }
+}
+.pulse-ember { animation: pulseEmber 1.8s ease infinite; }
