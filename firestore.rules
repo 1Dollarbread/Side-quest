@@ -29,6 +29,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // ── Email verification logs ────────────────────────────────────────────────
+    // Audit logs for verification attempts. Server-only via Admin SDK.
+    match /emailVerificationLogs/{docId} {
+      allow read, write: if false;
+    }
+
     // ── Deny everything else ───────────────────────────────────────────────────
     match /{document=**} {
       allow read, write: if false;
