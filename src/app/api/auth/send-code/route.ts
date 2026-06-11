@@ -30,7 +30,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     if (!key) throw new Error("Missing RESEND_API_KEY");
 
     await new Resend(key).emails.send({
-      from:    process.env.RESEND_FROM_EMAIL ?? "SideQuest <onboarding@resend.dev>",
+      from:    process.env.RESEND_FROM_EMAIL ?? "SideQuest <noreply@cloudpickle.win>",
       to:      body.email,
       subject: "Your SideQuest verification code",
       html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:32px">
